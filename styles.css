@@ -63,15 +63,21 @@ header {
     right: 0;
     background: white;
     padding: 15px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
+.header-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .logo a { display: flex; align-items: center; }
-.excel-logo { height: 100px; width: auto; }
+.excel-logo { 
+    height: 90px; /* <-- CAMBIO AQUÍ: Aumentado de 70px a 90px */
+    width: auto; 
+} 
 
 nav {
     display: flex;
@@ -94,7 +100,82 @@ nav a {
 nav a:hover { color: var(--violet); }
 nav a.active { color: var(--violet); font-weight: 600; border-bottom: 2px solid var(--violet); }
 
-main { margin-top: 80px; }
+.header-bottom-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--light-gray);
+    margin-top: 10px;
+}
+
+.header-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-social-icons a {
+    transition: transform 0.2s ease;
+}
+.header-social-icons a:hover {
+    transform: scale(1.1);
+}
+
+.header-social-icons svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* Social Media Brand Colors */
+.social-icon-linkedin { color: #0077b5; }
+.social-icon-instagram { color: #E1306C; }
+.social-icon-facebook { color: #1877F2; }
+.social-icon-x { color: #000000; }
+.social-icon-youtube { color: #FF0000; }
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dr-flag {
+    width: 24px;
+    height: auto;
+    border-radius: 2px;
+}
+
+.lang-link {
+    text-decoration: none;
+    color: var(--gray);
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.lang-link:hover {
+    color: var(--violet);
+}
+
+.lang-link.active {
+    color: var(--black);
+    cursor: default;
+}
+
+.language-switcher span {
+    color: var(--medium-gray);
+}
+
+
+main { margin-top: 170px; } /* Increased margin to account for taller header */
 
 /* Video Section */
 .video-section {
@@ -158,6 +239,7 @@ main { margin-top: 80px; }
     position: relative;
     height: 0; /* El contenedor no ocupa espacio */
     z-index: 10;
+    background-color: transparent;
 }
 
 .logo-divider img {
@@ -179,7 +261,6 @@ main { margin-top: 80px; }
     padding: 50px 20px;
     background-color: var(--light-gray);
     padding-top: 60px; /* Espacio para la mitad del logo de arriba */
-    padding-bottom: 60px; /* Espacio para la mitad del logo de abajo */
 }
 
 .que-hacemos-container {
@@ -230,6 +311,77 @@ main { margin-top: 80px; }
     color: #333;
     margin-bottom: 20px;
 }
+
+
+/* --- SECCIÓN PRINCIPIOS --- */
+.principios-section {
+    padding: 50px 20px;
+    background-color: var(--light-gray);
+}
+.principios-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+.principio-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.principio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.principio-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    background-color: #EAE6F3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--violet);
+}
+.principio-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--violet);
+}
+.principio-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--violet);
+    margin-bottom: 10px;
+}
+.principio-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--gray);
+}
+
+/* --- SECCIÓN MAPA ACTIVOS --- */
+.mapa-activos-section {
+    padding: 50px 20px;
+    background-color: var(--light-gray);
+}
+.mapa-activos-container {
+    max-width: 1100px; 
+    margin: 0 auto;
+    text-align: center;
+}
+.mapa-activos-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
 
 /* Sección de Fondos */
 .fondos-section {
@@ -312,6 +464,92 @@ main { margin-top: 80px; }
     line-height: 1.25;
     margin: 0;
 }
+
+/* --- SECCIÓN NOTICIAS --- */
+.noticias-section {
+    padding: 50px 20px;
+    background-color: var(--white);
+    padding-top: 60px;
+}
+.noticias-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+.noticias-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--violet);
+    margin-bottom: 10px;
+}
+.noticias-subtitle {
+    font-size: 1rem;
+    color: var(--gray);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.noticias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+    text-align: left;
+}
+.noticia-card {
+    background: var(--white);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    transition: box-shadow 0.3s ease;
+}
+.noticia-card:hover {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.noticia-date {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-bottom: 10px;
+}
+.noticia-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 10px;
+}
+.noticia-excerpt {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.noticia-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--violet);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.noticia-link:hover {
+    color: var(--black);
+}
+.btn-ver-todas {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid var(--violet);
+    color: var(--violet);
+    background: var(--white);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-ver-todas:hover {
+    background: var(--violet);
+    color: var(--white);
+}
+
 
 /* Submenú Horizontal - CENTRADO */
 .submenu-section {
@@ -440,6 +678,7 @@ main { margin-top: 80px; }
 
 .lider-info {
     padding: 25px;
+    position: relative;
 }
 
 .lider-info h3 {
@@ -508,6 +747,10 @@ main { margin-top: 80px; }
     box-shadow: 0 6px 20px rgba(0,0,0,0.12);
 }
 
+.consejo-card-centered {
+    grid-column: 2 / 3;
+}
+
 .consejo-image-placeholder {
     width: 100%;
     height: 200px;
@@ -516,6 +759,7 @@ main { margin-top: 80px; }
 
 .consejo-info {
     padding: 20px 15px;
+    position: relative;
 }
 
 .consejo-name {
@@ -534,6 +778,22 @@ main { margin-top: 80px; }
     padding-left: 15px;
     text-align: left;
 }
+
+.linkedin-icon {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: #0077b5;
+    transition: transform 0.3s ease;
+}
+.linkedin-icon:hover {
+    transform: scale(1.1);
+}
+.linkedin-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
 
 /* Programa RSC */
 .rsc-header {
@@ -998,11 +1258,313 @@ main { margin-top: 80px; }
     padding-top: 60px; /* Espacio para la mitad del logo de arriba */
 }
 
-.footer-container{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;flex-wrap:wrap}.footer-column{flex:1;min-width:250px;margin:20px}.footer-column h4{font-size:16px;margin-bottom:25px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff}.footer-column ul{list-style:none;padding:0;margin:0}.footer-column ul li{margin-bottom:12px}.footer-column a{color:#fff;text-decoration:none;transition:color .3s ease}.footer-column a:hover{color:#bbb}.contact-section p,.contact-section address{margin:0 0 15px;font-style:normal}.contact-section a{font-weight:700}.social-icons{margin-top:10px;margin-bottom:20px}.social-icons a{color:#fff;font-size:20px;margin-right:20px;transition:color .3s ease}.social-icons a:last-child{margin-right:0}.social-icons a:hover{color:#bbb}.certification{margin-top:20px}.certification img{width:90px;height:auto;border:3px solid #fff;border-radius:5px}
+.footer-container{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.footer-column{flex:1;min-width:250px;margin:20px}
+.footer-column h4{font-size:16px;margin-bottom:25px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff}
+.footer-column ul{list-style:none;padding:0;margin:0}
+.footer-column ul li{margin-bottom:12px}
+.footer-column a{color:#fff;text-decoration:none;transition:color .3s ease}
+.footer-column a:hover{color:#bbb}
+.contact-section p,.contact-section address{margin:0 0 15px;font-style:normal}
+.contact-section a{font-weight:700}
+.social-icons{margin-top:10px;margin-bottom:20px; display: flex; gap: 20px;}
+.social-icons a{color:#fff;font-size:20px; transition:color .3s ease}
+.social-icons a:hover{color:#bbb}
+.social-icons svg { width: 24px; height: 24px; fill: currentColor;}
+.certification{margin-top:20px}
+.certification img{width:90px;height:auto;border:3px solid #fff;border-radius:5px}
+
+
+/* --- SECCIONES DE GOBERNABILIDAD --- */
+.gobernabilidad-detalle-section {
+    background-color: var(--light-gray);
+    padding: 40px 20px;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out, opacity 0.5s ease-out;
+    max-height: 5000px;
+    overflow: hidden;
+    opacity: 1;
+}
+
+.gobernabilidad-detalle-section.hidden {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+}
+
+.gobernabilidad-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gobernabilidad-content-block.hidden {
+    display: none;
+}
+
+/* Comités de Apoyo */
+.apoyo-section {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.apoyo-intro {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 40px;
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.apoyo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+.apoyo-card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.apoyo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+.apoyo-image-placeholder {
+    width: 100%;
+    height: 180px;
+    background-color: #d0d0d0;
+}
+.apoyo-info {
+    padding: 25px;
+}
+.apoyo-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--violet);
+    margin-bottom: 15px;
+}
+.apoyo-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #555;
+}
+
+/* ... (Estilos anteriores permanecen iguales hasta el carrusel) ... */
+
+/* Comité de Inversiones (Carrusel - CORREGIDO) */
+.inversiones-section {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.inversiones-intro {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 40px;
+    text-align: center;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.inversiones-carousel-container {
+    position: relative; /* Necesario para los botones absolutos */
+    width: 100%;
+    overflow: hidden; /* Oculta los slides fuera del contenedor */
+    border-radius: 12px;
+    background: var(--white); /* Fondo por si acaso */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* Sombra al contenedor */
+
+}
+.inversiones-carousel-track {
+    display: flex; /* Usa flexbox para alinear los slides */
+    transition: transform 0.5s ease-in-out; /* Animación de deslizamiento */
+    /* No establecer ancho aquí, se calcula dinámicamente */
+}
+.inversiones-slide {
+    /* Eliminar position: absolute, top, bottom, left */
+    width: 100%; /* Cada slide ocupa el 100% del contenedor */
+    flex-shrink: 0; /* Evita que los slides se encojan */
+    padding: 30px;
+    box-sizing: border-box;
+    /* Eliminar background y shadow, ya están en el container */
+}
+.slide-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--violet);
+    margin-bottom: 30px;
+    text-align: center;
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 20px;
+}
+.slide-members-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8); /* Fondo semi-transparente */
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.5rem;
+    color: var(--violet);
+    transition: all 0.3s ease;
+    display: flex; /* Centrar icono */
+    align-items: center; /* Centrar icono */
+    justify-content: center; /* Centrar icono */
+}
+.carousel-btn:hover {
+    background: var(--violet);
+    color: var(--white);
+    transform: translateY(-50%) scale(1.1); /* Efecto hover */
+}
+.carousel-btn.prev {
+    left: 20px;
+}
+.carousel-btn.next {
+    right: 20px;
+}
+.carousel-btn.hidden {
+    opacity: 0; /* Ocultar suavemente */
+    pointer-events: none; /* Deshabilitar click */
+}
+
+/* ... (Resto de los estilos, incluyendo Informes y Media Queries, permanecen iguales) ... */
+
+/* Informes de Gobierno Corporativo */
+.informes-section {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.informes-search-bar {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+}
+.informes-search-bar input {
+    width: 100%;
+    padding: 12px 20px;
+    padding-right: 50px;
+    border: none;
+    border-bottom: 2px solid var(--medium-gray);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+}
+.informes-search-bar input:focus {
+    outline: none;
+    border-bottom-color: var(--violet);
+}
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+}
+.informes-list {
+    display: flex;
+    flex-direction: column;
+    min-height: 200px; /* Darle algo de altura mínima */
+}
+/* Estilos para el mensaje de documentos vacíos ya existen en .documentos-empty */
+.informe-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10px;
+    border-bottom: 1px solid var(--medium-gray);
+    text-decoration: none;
+    color: var(--black);
+    transition: background-color 0.3s;
+}
+.informe-item:hover {
+    background-color: var(--light-gray);
+}
+.informe-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--black);
+}
+.informe-date {
+    font-size: 0.9rem;
+    color: var(--gray);
+}
+.informe-icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--violet);
+    transition: transform 0.3s;
+}
+.informe-item:hover .informe-icon {
+    transform: translateX(5px);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+    font-weight: 600;
+}
+.page-num, .page-arrow {
+    color: var(--gray);
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+.page-num:hover, .page-arrow:hover {
+    color: var(--black);
+}
+.page-num.active {
+    background: var(--violet);
+    color: var(--white);
+}
 
 /* Media Queries */
+@media (max-width: 1200px) {
+    .header-top-row { flex-direction: column; gap: 15px; }
+    .header-bottom-row { justify-content: center; }
+    nav { flex-wrap: wrap; justify-content: center; gap: 20px;}
+}
+
+@media (max-width: 992px) {
+    .principios-container { grid-template-columns: repeat(2, 1fr); }
+    .noticias-grid { grid-template-columns: 1fr; }
+    .liderazgo-grid { grid-template-columns: 1fr; }
+    .consejo-grid { grid-template-columns: repeat(2, 1fr); }
+    .consejo-card-centered { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12.5px); }
+    .rsc-logos { grid-template-columns: repeat(2, 1fr); }
+    .apoyo-grid { grid-template-columns: 1fr; }
+    .slide-members-grid { grid-template-columns: repeat(2, 1fr); } /* Ajustar grid del carrusel */
+}
+
 @media (max-width: 768px) {
-    nav { display: none; }
+    main { margin-top: 220px; } /* Adjust for wrapped nav */
+    header { padding: 15px 20px; }
+    .header-top-row { flex-direction: column; gap: 20px; }
+    /* .nav -> nav ya está definido arriba */
+    nav { gap: 15px 25px; } /* Ajuste del gap en nav */
+    .excel-logo { height: 60px; }
     .video-placeholder { height: 30vh; max-height: 300px; }
     .valores-container { flex-direction: column; }
     .valor-item:not(:last-child)::after { display: none; }
@@ -1012,23 +1574,43 @@ main { margin-top: 80px; }
     .rendimiento-grid { grid-template-columns: repeat(2, 1fr); }
     .volatilidad-grid { grid-template-columns: repeat(2, 1fr); }
     .comite-grid { grid-template-columns: 1fr; }
-    .submenu-content .submenu-links { flex-direction: column; }
-    .liderazgo-grid { grid-template-columns: 1fr; }
+    .submenu-content .submenu-links { flex-direction: column; gap: 15px;} /* Aumentar gap vertical */
     .consejo-grid { grid-template-columns: 1fr; }
-    .rsc-logos { grid-template-columns: repeat(2, 1fr); }
+    .consejo-card-centered { width: 100%; }
+    .principios-container { grid-template-columns: 1fr; }
+
     .footer-container { flex-direction: column; align-items: center; text-align: center; }
-    
-    .logo-divider img { 
-        width: 70px; 
-        height: 70px; 
+    .social-icons { justify-content: center; }
+
+    .logo-divider img {
+        width: 70px;
+        height: 70px;
         top: -35px;
     }
 
-    .valores-section, .que-hacemos-section, .fondos-section {
+    .valores-section, .que-hacemos-section, .fondos-section, .mapa-activos-section, .principios-section, .noticias-section { /* Aplicar padding reducido */
+        padding-top: 40px;
         padding-bottom: 40px;
     }
-
+     /* Ajustes específicos para los que tienen logo divisor */
     .que-hacemos-section, .fondos-section, .site-footer {
-        padding-top: 40px;
+        padding-top: 40px; /* Mantiene espacio para logo si viene de arriba */
     }
+     .valores-section { padding-bottom: 40px; } /* Reduce padding inferior */
+     .mapa-activos-section { padding-top: 40px; } /* Reduce padding superior */
+
+
+    /* Media queries para nuevas secciones */
+    .slide-members-grid { grid-template-columns: 1fr; } /* Carrusel a 1 columna */
+    .apoyo-grid { grid-template-columns: 1fr; } /* Apoyo a 1 columna */
+    .informe-item { flex-direction: column; gap: 10px; text-align: center; }
+    .informe-date { order: 1; }
+    .informe-title { order: 2; }
+    .informe-icon { order: 3; }
+    .carousel-btn { width: 40px; height: 40px; font-size: 1.2rem;} /* Botones carrusel más pequeños */
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .inversiones-slide { padding: 20px; } /* Menos padding en slides */
+    .informes-section { padding: 30px 20px; } /* Menos padding en informes */
+
 }
